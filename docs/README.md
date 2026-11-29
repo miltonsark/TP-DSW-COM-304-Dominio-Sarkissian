@@ -47,17 +47,19 @@ API REST en JSON. Para entrar: `POST /usuarios/login` con `{ "usuario", "contras
 | Facturas | `/facturas` (solo lectura) | vendedor y admin; el cliente, las suyas |
 | Solicitudes de servicio | `/solicitudes-servicio` · `POST .../:id/aceptar` · `/finalizar` · `/cancelar` | el cliente pide; operario y admin atienden |
 
+Los listados se piden paginados y con búsqueda, resueltos en la base: `?pagina=2&porPagina=10&busqueda=juan perez` devuelve esa página y el total. Si el admin desactiva una cuenta o le cambia el rol, su token deja de servir en el momento.
+
 Detalle de cada ruta y sus reglas: [README del back](https://github.com/miltonsark/Tp-Dsw-BackEnd#endpoints-principales).
 
 ## Tests
 
-Última ejecución: 26/11/2026, todos aprobados.
+Última ejecución: 28/11/2026, todos aprobados.
 
 | Dónde | Tipo | Cantidad | Comando |
 |---|---|---|---|
-| Back | Unitarios (Vitest) | 128 | `npm run test:unit` |
-| Back | Integración (API completa con una base de prueba) | 53 | `npm run test:integration` |
-| Front | Unitarios de componentes y servicios (Jasmine) | 190 | `npm test` |
+| Back | Unitarios (Vitest) | 144 | `npm run test:unit` |
+| Back | Integración (API completa con una base de prueba) | 60 | `npm run test:integration` |
+| Front | Unitarios de componentes y servicios (Jasmine) | 198 | `npm test` |
 | Front | End-to-end (Playwright, en celular y escritorio) | 18 | `npm run test:e2e` |
 
 Los e2e recorren los casos de uso completos: login, compra, solicitud de servicio, facturación y ABM de usuarios. Las capturas de cada paso están en el [repo del front](https://github.com/miltonsark/Tp-Dsw-FrontEnd/tree/main/docs/evidencia-e2e).
