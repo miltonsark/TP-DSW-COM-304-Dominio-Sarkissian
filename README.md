@@ -24,7 +24,7 @@ Contacto para coordinar la defensa:
 | Repo back | https://github.com/miltonsark/Tp-Dsw-BackEnd |
 | Propuesta | [proposal.md](proposal.md) |
 | Documentación | [docs/README.md](docs/README.md) |
-| Video demo |  |
+| Video demo | https://www.youtube.com/watch?v=UK4NAjlD33s |
 
 ## Usuarios de prueba
 
