@@ -45,3 +45,8 @@ Adicionales para Aprobación
 |Listados |1. Productos, muestra idProducto, descripcion, precio, stock <br>2. Servicio muestra idServicio, descripcion, precio|
 |CUU/Epic|1. Cancelación de la Venta<br>2. Envío de presupuesto|
 |Otros|1. Envío de recepción de solicitud de Servicio|
+
+Estado del alcance voluntario al 3/12/2026:
+
+- Hechos: los listados de productos y servicios, y la cancelación de la venta (si estaba concretada, el stock vuelve al depósito).
+- No se hicieron el envío de presupuesto ni el aviso por mail al recibir una solicitud de servicio. En su lugar, el cliente recibe mails de su pedido: cuando se recibe (con el detalle y los precios), cuando se confirma la compra y cuando se cancela.
