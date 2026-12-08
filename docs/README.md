@@ -35,14 +35,14 @@ stateDiagram-v2
 
 ## API
 
-API REST en JSON. Para entrar: `POST /usuarios/login` con `{ "usuario", "contraseña" }`; devuelve un token que se manda en las demás peticiones como `Authorization: Bearer <token>`. Los errores vuelven como `{ "message": "..." }` con el código correspondiente (400 datos inválidos, 401 sin sesión, 403 sin permiso, 404 no existe, 409 conflicto, por ejemplo falta de stock).
+API REST en JSON. Para entrar: `POST /usuarios/login` con `{ "usuario", "contraseña" }`; devuelve un token que se manda en las demás peticiones como `Authorization: Bearer <token>`. Con ese token, `GET /usuarios/me` devuelve el rol y el perfil de la sesión: el front toma el rol de ahí, no de lo que guarda el navegador. Los errores vuelven como `{ "message": "..." }` con el código correspondiente (400 datos inválidos, 401 sin sesión, 403 sin permiso, 404 no existe, 409 conflicto, por ejemplo falta de stock; 429 demasiados intentos de login).
 
 | Recurso | Rutas | Quién |
 |---|---|---|
-| Usuarios | `POST /usuarios/login` · ABM en `/usuarios` | login: todos · ABM: admin |
-| Clientes | `/clientes` | registro público; el cliente ve y edita solo su ficha |
+| Usuarios | `POST /usuarios/login` · `GET /usuarios/me` · ABM en `/usuarios` | login: todos (5 intentos fallidos bloquean la cuenta 15 minutos) · `/me`: cualquier sesión · ABM: admin |
+| Clientes | `/clientes` | alta: admin y vendedor (DNI único); el cliente ve y edita solo su ficha |
 | Productos y servicios | `/productos` · `/servicios` | todos ven; admin (y operario en servicios) edita |
-| Vendedores, operarios, localidades | `/vendedores` · `/operarios` · `/localidades` | admin; cada uno edita su propio perfil |
+| Vendedores, operarios, localidades | `/vendedores` · `/operarios` · `/localidades` | admin; cada vendedor u operario abre y edita solo su propia ficha |
 | Ventas | `/ventas` · `POST /ventas/:id/concretar` · `/cancelar` · `/facturar` | vendedor y admin; el cliente ve y cancela sus pedidos |
 | Facturas | `/facturas` (solo lectura) | vendedor y admin; el cliente, las suyas |
 | Solicitudes de servicio | `/solicitudes-servicio` · `POST .../:id/aceptar` · `/finalizar` · `/cancelar` | el cliente pide; operario y admin atienden |
@@ -53,14 +53,14 @@ Detalle de cada ruta y sus reglas: [README del back](https://github.com/miltonsa
 
 ## Tests
 
-Última ejecución: 28/11/2026, todos aprobados.
+Última ejecución: 3/12/2026, todos aprobados.
 
 | Dónde | Tipo | Cantidad | Comando |
 |---|---|---|---|
-| Back | Unitarios (Vitest) | 144 | `npm run test:unit` |
-| Back | Integración (API completa con una base de prueba) | 60 | `npm run test:integration` |
-| Front | Unitarios de componentes y servicios (Jasmine) | 198 | `npm test` |
-| Front | End-to-end (Playwright, en celular y escritorio) | 18 | `npm run test:e2e` |
+| Back | Unitarios (Vitest) | 159 | `npm run test:unit` |
+| Back | Integración (API completa con una base de prueba) | 92 | `npm run test:integration` |
+| Front | Unitarios de componentes y servicios (Jasmine) | 269 | `npm test` |
+| Front | End-to-end (Playwright: 10 flujos, en celular y en escritorio) | 20 | `npm run test:e2e` |
 
 Los e2e recorren los casos de uso completos: login, compra, solicitud de servicio, facturación y ABM de usuarios. Las capturas de cada paso están en el [repo del front](https://github.com/miltonsark/Tp-Dsw-FrontEnd/tree/main/docs/evidencia-e2e).
 
@@ -84,7 +84,7 @@ No llevamos actas; este resumen sale del historial de commits y PR.
 | 22 – 23 Nov 2026 | Manejo de errores, reactividad, ambientes y primer test e2e |
 | 24 Nov 2026 | CUU Solicitar Servicio, ABM de usuarios, CUU Realizar facturación y avisos por mail |
 | 25 Nov 2026 | Base nueva en MongoDB Atlas y deploy de front y back en Vercel |
-| Pendiente | Video demo |
+| 2 – 3 Dic 2026 | Correcciones del profesor: rol confirmado por el servidor (`/usuarios/me`), stock atómico, validación de imágenes por contenido, alta de clientes protegida con DNI único, límite de intentos de login, búsqueda con índices, paneles que piden solo lo que muestran y suscripciones con `takeUntilDestroyed` |
 
 ## Deploy
 
